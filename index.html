@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cindy Berhtram — Human-Centered Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white: #FAFAF7; --black: #111110;
+  --yellow: #F2E440; --coral: #FF5C35; --teal: #00A896;
+  --mint: #D4F5EF; --lavender: #E8E0FF; --purple: #5B3FE4;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Syne', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--white); color: var(--black); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; cursor: none; }
+
+/* ── CUSTOM CURSOR ── */
+#cursor { position: fixed; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s, background 0.2s; mix-blend-mode: multiply; }
+#cursor.big { width: 40px; height: 40px; background: var(--yellow); }
+#cursor.on-dark { background: var(--yellow); mix-blend-mode: normal; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: stretch;
+  background: var(--white);
+  border-bottom: 3px solid var(--black);
+}
+.nav-mark {
+  padding: 0.85rem 1.5rem;
+  border-right: 3px solid var(--black);
+  display: flex; align-items: center;
+  background: var(--black);
+}
+.nav-mark span {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--yellow);
+  letter-spacing: 0.01em;
+}
+.nav-links-wrap {
+  display: flex; align-items: center;
+  padding: 0 2rem;
+  gap: 0;
+}
+.nav-links { display: flex; gap: 0; list-style: none; height: 100%; }
+.nav-links li { display: flex; align-items: stretch; }
+.nav-links a {
+  display: flex; align-items: center;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--black); text-decoration: none;
+  padding: 0 1.25rem;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--coral); transform: scaleX(0); transition: transform 0.2s;
+  transform-origin: left;
+}
+.nav-links a:hover { background: var(--yellow); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-contact {
+  padding: 0.85rem 1.5rem;
+  border-left: 3px solid var(--black);
+  background: var(--coral);
+  display: flex; align-items: center;
+}
+.nav-contact a {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: white; text-decoration: none;
+}
+
+/* ── HERO ── */
+.hero-wrap { padding-top: 58px; }
+.hero-main {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  min-height: calc(100vh - 58px);
+  border-bottom: 3px solid var(--black);
+}
+.hero-text {
+  padding: 4rem 3rem 3rem;
+  border-right: 3px solid var(--black);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 2rem;
+}
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(4.5rem, 9vw, 7.5rem);
+  font-weight: 900; line-height: 0.95; letter-spacing: -0.03em;
+  margin-bottom: 2.5rem;
+}
+.hero-h1 .outline {
+  display: block;
+  -webkit-text-stroke: 3px var(--black); color: transparent;
+}
+.hero-h1 .italic {
+  display: block;
+  font-style: italic; color: var(--purple);
+}
+.hero-summary {
+  font-family: var(--serif); font-size: 1.2rem; font-weight: 300; font-style: italic;
+  line-height: 1.6; max-width: 50ch; color: #333; margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  border: 2px solid var(--black); cursor: none; transition: all 0.15s;
+}
+.btn-fill { background: var(--black); color: var(--yellow); }
+.btn-fill:hover { background: var(--coral); border-color: var(--coral); color: white; }
+.btn-outline { background: transparent; color: var(--black); }
+.btn-outline:hover { background: var(--yellow); }
+.btn-teal { background: var(--teal); color: white; border-color: var(--teal); }
+.btn-teal:hover { background: var(--black); border-color: var(--black); }
+
+/* ── RIGHT PANEL ── */
+.hero-right {
+  background: var(--yellow);
+  display: flex; flex-direction: column;
+}
+.hero-right-top {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem 2rem;
+}
+.hero-deco {
+  width: 100%; aspect-ratio: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: var(--black);
+  border: 3px solid var(--black);
+  max-width: 280px;
+}
+.hero-deco-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background: var(--yellow);
+  transition: background 0.2s;
+  cursor: none;
+}
+.hero-deco-cell:hover { background: var(--white); }
+.hero-deco-cell:nth-child(2) { background: var(--white); }
+.hero-deco-cell:nth-child(2):hover { background: var(--mint); }
+.hero-deco-cell:nth-child(4) { background: var(--lavender); }
+.hero-deco-cell:nth-child(4):hover { background: var(--coral); color: white; }
+.hstat-n {
+  font-family: var(--serif); font-size: 2.4rem; font-weight: 900; line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.hstat-l {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #555; line-height: 1.3;
+}
+.hero-deco-cell:nth-child(4):hover .hstat-l { color: rgba(255,255,255,0.8); }
+
+/* ── TAGLINE STRIP ── */
+.tagline-strip {
+  background: var(--black);
+  padding: 0.85rem 3rem;
+  display: flex; gap: 0; flex-wrap: wrap;
+  align-items: center;
+}
+.tag-chip {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 1rem;
+  white-space: nowrap;
+}
+.tag-chip-sep { color: rgba(255,255,255,0.2); padding: 0 0.25rem; }
+
+/* ── SECTION COMMONS ── */
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+.section-label::before { content: ''; display: block; width: 28px; height: 3px; background: currentColor; }
+
+/* ── ABOUT ── */
+#about { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--black); }
+.about-left { padding: 4rem 3rem; border-right: 3px solid var(--black); }
+.about-big {
+  font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 700;
+  line-height: 1.2; margin-bottom: 2rem;
+}
+.about-big em { font-style: italic; color: var(--coral); }
+.about-body { font-size: 14px; line-height: 1.8; color: #444; margin-bottom: 1rem; }
+.about-right { background: var(--mint); padding: 4rem 3rem; }
+.skills-list { display: flex; flex-direction: column; }
+.skill-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 0; border-bottom: 1.5px solid rgba(0,0,0,0.1); gap: 1rem;
+  cursor: none; transition: padding-left 0.2s;
+}
+.skill-row:hover { padding-left: 0.5rem; }
+.skill-row:last-child { border-bottom: none; }
+.skill-name { font-weight: 700; font-size: 13px; }
+.skill-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.tag { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; padding: 0.2rem 0.6rem; }
+.tag-yellow { background: var(--yellow); color: var(--black); }
+.tag-teal { background: var(--teal); color: white; }
+.tag-coral { background: var(--coral); color: white; }
+.tag-purple { background: var(--lavender); color: var(--purple); }
+
+/* ── EXPERIENCE ── */
+#experience { border-top: 3px solid var(--black); padding: 4rem 3rem; }
+.timeline { display: flex; flex-direction: column; }
+.exp-row {
+  display: grid; grid-template-columns: 220px 1fr;
+  border-top: 1.5px solid rgba(0,0,0,0.1); padding: 2.5rem 0;
+  transition: background 0.15s; cursor: none;
+}
+.exp-row:first-child { border-top: none; }
+.exp-row:hover { background: rgba(242,228,64,0.12); }
+.exp-left { padding-right: 2rem; }
+.exp-date {
+  display: inline-block; background: var(--yellow);
+  padding: 0.25rem 0.6rem; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+}
+.exp-org { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #666; margin-top: 0.5rem; }
+.exp-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.5rem; }
+.exp-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 1rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.exp-bullets li { font-size: 13.5px; color: #444; line-height: 1.65; padding-left: 1.25rem; position: relative; }
+.exp-bullets li::before { content: '→'; font-family: var(--sans); font-size: 11px; position: absolute; left: 0; top: 3px; color: var(--teal); font-weight: 700; }
+
+/* ── PROJECTS ── */
+#projects { border-top: 3px solid var(--black); background: var(--black); padding: 4rem 3rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.proj-card {
+  background: var(--white); border: 2.5px solid transparent;
+  padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 1rem;
+  transition: border-color 0.15s, transform 0.2s; cursor: none;
+  position: relative; overflow: hidden;
+}
+.proj-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--yellow); transform: scaleX(0); transition: transform 0.25s;
+  transform-origin: left;
+}
+.proj-card:hover::before { transform: scaleX(1); }
+.proj-card:hover { transform: translateY(-5px); }
+.proj-card.c-coral { background: var(--coral); color: white; }
+.proj-card.c-teal { background: var(--teal); color: white; }
+.proj-num { font-family: var(--serif); font-size: 3rem; font-weight: 900; line-height: 1; opacity: 0.15; }
+.proj-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.5rem; background: rgba(0,0,0,0.08); }
+.proj-card.c-coral .proj-tag, .proj-card.c-teal .proj-tag { background: rgba(255,255,255,0.2); }
+.proj-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.3; flex-grow: 1; }
+.proj-body { font-size: 12.5px; line-height: 1.7; opacity: 0.75; }
+.proj-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 1px; align-self: flex-start; }
+
+/* ── PRESENTATIONS ── */
+#presentations { border-top: 3px solid var(--black); padding: 4rem 3rem; background: var(--lavender); }
+.pres-filters { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.pres-filter-btn {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.4rem 0.9rem; border: 2px solid var(--black); background: transparent;
+  cursor: none; transition: background 0.15s; font-family: var(--sans);
+}
+.pres-filter-btn.active, .pres-filter-btn:hover { background: var(--purple); color: white; border-color: var(--purple); }
+.pres-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.pres-card {
+  padding: 1.75rem; border: 1.5px solid rgba(91,63,228,0.15);
+  background: transparent; transition: background 0.15s; cursor: none;
+}
+.pres-card:hover { background: white; }
+.pres-card[data-hidden="true"] { display: none; }
+.pres-year-badge {
+  display: inline-block; background: var(--purple); color: white;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem; margin-bottom: 0.75rem;
+}
+.pres-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.4rem; }
+.pres-venue { font-size: 12px; color: #666; line-height: 1.5; }
+.pres-a { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); text-decoration: none; }
+
+/* ── EDUCATION ── */
+#education { border-top: 3px solid var(--black); display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.edu-block { padding: 3.5rem 2.5rem; border-right: 3px solid var(--black); }
+.edu-block:last-child { border-right: none; }
+.edu-block:nth-child(1) { background: var(--coral); color: white; }
+.edu-block:nth-child(2) { background: var(--yellow); }
+.edu-block:nth-child(3) { background: var(--teal); color: white; }
+.edu-school-name { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 0.6rem; }
+.edu-degree { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.25; margin-bottom: 1rem; }
+.edu-note { font-size: 12.5px; line-height: 1.65; opacity: 0.8; }
+
+.training-band {
+  border-top: 3px solid var(--black); background: var(--black);
+  padding: 1.75rem 3rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+}
+.training-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-right: 0.5rem; }
+.training-pill {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 0.3rem 0.75rem; border: 1.5px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.7); cursor: none; transition: all 0.15s;
+}
+.training-pill:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* ── COMMUNITY ── */
+#community { border-top: 3px solid var(--black); padding: 4rem 3rem; }
+.comm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.comm-card {
+  border: 2px solid var(--black); padding: 2rem;
+  display: flex; gap: 1.25rem; transition: background 0.15s; cursor: none;
+}
+.comm-card:hover { background: var(--mint); }
+.comm-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 900; color: var(--teal); opacity: 0.2; line-height: 1; flex-shrink: 0; }
+.comm-period { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.35rem; }
+.comm-title { font-weight: 700; font-size: 14px; line-height: 1.35; margin-bottom: 0.4rem; }
+.comm-body { font-size: 12.5px; color: #555; line-height: 1.65; }
+
+/* ── CONTACT ── */
+#contact {
+  border-top: 3px solid var(--black); background: var(--yellow);
+  padding: 5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.contact-big { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
+.contact-big em { font-style: italic; color: var(--coral); }
+.contact-sub { font-size: 15px; color: #444; margin-top: 1.5rem; line-height: 1.7; }
+.contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+.contact-link-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 1.5rem; background: var(--black); color: var(--yellow);
+  text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  transition: background 0.15s; cursor: none;
+}
+.contact-link-row:hover { background: var(--coral); color: white; }
+.contact-arrow { font-size: 1rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); border-top: 3px solid var(--yellow);
+  padding: 1.75rem 3rem; display: flex; align-items: center; justify-content: space-between;
+}
+.footer-name { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow); }
+.footer-copy { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── COUNTER ── */
+.count-num { display: inline-block; }
+
+/* ── FADE IN HERO ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.hero-label { animation: fadeUp 0.5s ease 0.1s both; }
+.hero-h1 { animation: fadeUp 0.65s ease 0.2s both; }
+.hero-summary { animation: fadeUp 0.65s ease 0.35s both; }
+.hero-btns { animation: fadeUp 0.55s ease 0.5s both; }
+.hero-right { animation: fadeUp 0.65s ease 0.3s both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-text { border-right: none; border-bottom: 3px solid var(--black); }
+  #about { grid-template-columns: 1fr; }
+  .about-left { border-right: none; border-bottom: 3px solid var(--black); }
+  #experience { padding: 3rem 1.5rem; }
+  .exp-row { grid-template-columns: 1fr; gap: 0.5rem; }
+  #projects { padding: 3rem 1.5rem; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  #presentations { padding: 3rem 1.5rem; }
+  .pres-grid { grid-template-columns: 1fr; }
+  #education { grid-template-columns: 1fr; }
+  .edu-block { border-right: none; border-bottom: 3px solid var(--black); }
+  .comm-grid { grid-template-columns: 1fr; }
+  #contact { grid-template-columns: 1fr; }
+  nav { grid-template-columns: auto 1fr; }
+  .nav-contact { display: none; }
+  .nav-links a { padding: 0 0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-mark"><span>CB</span></div>
+  <div class="nav-links-wrap">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#presentations">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </div>
+  <div class="nav-contact"><a href="#contact">Get in Touch</a></div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-main">
+    <div class="hero-text">
+      <p class="hero-label">Director of Operations &amp; Strategic Projects · UCSF</p>
+      <h1 class="hero-h1">
+        <span class="outline">Cindy</span>
+        <span class="italic">Berhtram</span>
+      </h1>
+      <p class="hero-summary">15+ years translating complex technology — including <em>AI governance</em> and ethics — into programs that actually work for the humans inside them, at Harvard, Stanford, and UCSF.</p>
+      <div class="hero-btns">
+        <a href="#experience" class="btn btn-fill">View Experience</a>
+        <a href="https://www.linkedin.com/in/cindyedu/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="#contact" class="btn btn-teal">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-top">
+        <div class="hero-deco">
+          <div class="hero-deco-cell">
+            <p class="hstat-n">15+</p>
+            <p class="hstat-l">Years of Innovation</p>
+          </div>
+          <div class="hero-deco-cell">
+            <p class="hstat-n">3</p>
+            <p class="hstat-l">World-Class Institutions</p>
+          </div>
+          <div class="hero-deco-cell">
+            <p class="hstat-n">8+</p>
+            <p class="hstat-l">Years Teaching</p>
+          </div>
+          <div class="hero-deco-cell">
+            <p class="hstat-n">1</p>
+            <p class="hstat-l">Nonprofit Founded</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAGLINE STRIP -->
+  <div class="tagline-strip">
+    <span class="tag-chip" style="color:var(--yellow)">Human-Centered Innovation</span>
+    <span class="tag-chip-sep">✦</span>
+    <span class="tag-chip" style="color:var(--teal)">AI Strategy &amp; Ethics</span>
+    <span class="tag-chip-sep">✦</span>
+    <span class="tag-chip" style="color:var(--coral)">Digital Education</span>
+    <span class="tag-chip-sep">✦</span>
+    <span class="tag-chip" style="color:#aaa">Change Management</span>
+    <span class="tag-chip-sep">✦</span>
+    <span class="tag-chip" style="color:var(--yellow)">Equity &amp; Access</span>
+    <span class="tag-chip-sep">✦</span>
+    <span class="tag-chip" style="color:var(--teal)">Systems Thinking</span>
+    <span class="tag-chip-sep">✦</span>
+    <span class="tag-chip" style="color:var(--coral)">Service Design</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <p class="section-label" style="color:var(--coral)">About</p>
+    <h2 class="about-big">I work at the intersection of <em>people, technology,</em> and lasting <em>change.</em></h2>
+    <p class="about-body">With over 15 years at Harvard, Stanford, and now UCSF, I've built a practice around translating complex technology roadmaps — including AI governance and ethics — into programs that actually work for the humans inside them. I facilitate high-stakes workshops, coach executive leadership, and architect the operational infrastructure that lets mission-driven work scale.</p>
+    <p class="about-body">My approach is grounded in service design and qualitative research: the best strategy comes from listening first. Whether designing an AI Community of Practice, scaling a digital education program from 100 to 2,500+ learners, or leading an institutional pandemic teaching study — I lead with curiosity and close with rigor.</p>
+  </div>
+  <div class="about-right reveal">
+    <p class="section-label" style="color:var(--teal)">Core Expertise</p>
+    <div class="skills-list">
+      <div class="skill-row"><span class="skill-name">AI Strategy &amp; Governance</span><div class="skill-tags"><span class="tag tag-teal">Enablement</span><span class="tag tag-teal">Ethics</span><span class="tag tag-teal">CoP Design</span></div></div>
+      <div class="skill-row"><span class="skill-name">Human-Centered Change</span><div class="skill-tags"><span class="tag tag-coral">Facilitation</span><span class="tag tag-coral">Resilience</span></div></div>
+      <div class="skill-row"><span class="skill-name">Strategic Operations</span><div class="skill-tags"><span class="tag tag-yellow">Portfolio Mgmt</span><span class="tag tag-yellow">Scaling</span></div></div>
+      <div class="skill-row"><span class="skill-name">Digital Education at Scale</span><div class="skill-tags"><span class="tag tag-purple">Instructional Design</span><span class="tag tag-purple">LMS</span></div></div>
+      <div class="skill-row"><span class="skill-name">Equity &amp; Access</span><div class="skill-tags"><span class="tag tag-teal">DEI Frameworks</span><span class="tag tag-teal">Title I</span></div></div>
+      <div class="skill-row"><span class="skill-name">Executive Facilitation</span><div class="skill-tags"><span class="tag tag-coral">Workshops</span><span class="tag tag-coral">Coaching</span></div></div>
+      <div class="skill-row"><span class="skill-name">Research &amp; Impact Analysis</span><div class="skill-tags"><span class="tag tag-yellow">Qualitative</span><span class="tag tag-yellow">Stakeholder Research</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal" style="color:var(--coral)">Experience</p>
+  <div class="timeline">
+
+    <div class="exp-row reveal">
+      <div class="exp-left">
+        <span class="exp-date">2026 – Present</span>
+        <p class="exp-org">UCSF</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Director of Operations &amp; Strategic Projects</h3>
+        <p class="exp-sub">Department of Medicine Chair's Office</p>
+        <ul class="exp-bullets">
+          <li>Orchestrate institutional AI strategy within a complex academic medical center, facilitating across clinical, administrative, and technical stakeholders to reduce administrative burden.</li>
+          <li>Established and facilitate an enterprise-wide AI Community of Practice, coaching leadership on human-centered technology adoption.</li>
+          <li>Lead high-impact departmental workshops using service design principles to drive measurable operational change.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-left">
+        <span class="exp-date">2022 – 2026</span>
+        <p class="exp-org">Stanford University</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Director of Project Strategy &amp; Operations</h3>
+        <p class="exp-sub">Office of the Vice Provost for Digital Education</p>
+        <ul class="exp-bullets">
+          <li>Established operations for a new institutional start-up, scaling a 100-student pilot to 2,500+ learners.</li>
+          <li>Managed 16+ concurrent projects in innovation, digital education, and equity using a custom strategic alignment framework.</li>
+          <li>Spearheaded a qualitative pandemic-era teaching study via 50+ stakeholder interviews; coached leadership on leveraging community as a driver of organizational resilience.</li>
+          <li>Facilitated high-level partnerships with Google and other industry leaders to expand digital learning access.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-left">
+        <span class="exp-date">2021 – 2022</span>
+        <p class="exp-org">Stanford University</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Senior Project Manager</h3>
+        <p class="exp-sub">Office of the Vice Provost for Digital Education</p>
+        <ul class="exp-bullets">
+          <li>Drove 96% growth in digital learning partnerships by co-creating equity-driven processes with Title 1 high school stakeholders.</li>
+          <li>Built operational infrastructure from scratch for a new start-up team, enabling management of 16 concurrent projects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-left">
+        <span class="exp-date">2018 – 2021</span>
+        <p class="exp-org">Stanford GSB</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Senior Instructional Technology Specialist &amp; PM</h3>
+        <p class="exp-sub">Stanford Graduate School of Business</p>
+        <ul class="exp-bullets">
+          <li>Led application development teams, user testing, and SaaS implementations including XR simulations in virtual worlds.</li>
+          <li>Served as strategic consultant for 90+ faculty, facilitating pandemic continuity strategies and large-scale technology transformations.</li>
+          <li>Achieved 40% increase in student satisfaction through standardized academic technology and user-centered course frameworks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-left">
+        <span class="exp-date">2015 – 2018</span>
+        <p class="exp-org">Harvard HGSE</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Manager of Instructional Technologies &amp; Project Lead</h3>
+        <p class="exp-sub">Harvard University Graduate School of Education</p>
+        <ul class="exp-bullets">
+          <li>Led school-wide migration to Canvas LMS for 20,000+ users, achieving 98% improvement in faculty satisfaction.</li>
+          <li>Developed scalable digital toolkits used across residential and global professional education programs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-left">
+        <span class="exp-date">2018 – Present</span>
+        <p class="exp-org">Emmanuel College</p>
+      </div>
+      <div>
+        <h3 class="exp-title">Adjunct Faculty — Educational Technology &amp; Media</h3>
+        <p class="exp-sub">Graduate MEd Program</p>
+        <ul class="exp-bullets">
+          <li>Design and teach EDUC 5905: Educational Technology &amp; Media, centering equity and project-based learning.</li>
+          <li>Designed project-based learning experiences culminating in student ePortfolios demonstrating instructional technology mastery.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal" style="color:var(--yellow)">Featured Projects</p>
+  <div class="projects-grid">
+    <div class="proj-card c-coral reveal">
+      <span class="proj-num">01</span>
+      <span class="proj-tag">Research · Institutional Study</span>
+      <h3 class="proj-title">Pandemic Teaching at Stanford: A Review 2020–21</h3>
+      <p class="proj-body">Led a comprehensive institutional assessment of Stanford's pandemic response. Conducted 50+ stakeholder interviews; presented findings at national conferences.</p>
+      <a href="https://pandemiced.stanford.edu/" target="_blank" rel="noopener" class="proj-link">Read the Report</a>
+    </div>
+    <div class="proj-card reveal">
+      <span class="proj-num">02</span>
+      <span class="proj-tag">Strategy · AI Governance</span>
+      <h3 class="proj-title">AI Community of Practice, UCSF</h3>
+      <p class="proj-body">Established an enterprise-wide community of practice bridging clinical, administrative, and technical stakeholders to govern AI integration at an academic medical center.</p>
+    </div>
+    <div class="proj-card c-teal reveal">
+      <span class="proj-num">03</span>
+      <span class="proj-tag">Digital Education · Equity</span>
+      <h3 class="proj-title">Digital Education Scale-Up, Stanford VPDE</h3>
+      <p class="proj-body">Built operational infrastructure from scratch, scaling a 100-student pilot to 2,500+ learners and growing digital partnerships by 96% with Title 1 schools.</p>
+    </div>
+    <div class="proj-card reveal">
+      <span class="proj-num">04</span>
+      <span class="proj-tag">Simulation · Technology</span>
+      <h3 class="proj-title">Virtual World Crisis Simulation, Stanford GSB</h3>
+      <p class="proj-body">Led development of a team-based experiential simulation in Virbela for MBA students, with timed-release collaborative scenarios across distributed locations.</p>
+    </div>
+    <div class="proj-card reveal">
+      <span class="proj-num">05</span>
+      <span class="proj-tag">Publication · Thought Leadership</span>
+      <h3 class="proj-title">Digital Innovations in Higher Ed Post-Pandemic</h3>
+      <p class="proj-body">Authored an article in The Evolllution analyzing how top universities leveraged the pandemic as a catalyst for lasting digital transformation.</p>
+      <a href="https://evolllution.com/revenue-streams/market_opportunities/digital-innovations-within-higher-ed-in-the-wake-of-the-pandemic" target="_blank" rel="noopener" class="proj-link">Read Article</a>
+    </div>
+    <div class="proj-card reveal" style="border-color:var(--yellow)">
+      <span class="proj-num">06</span>
+      <span class="proj-tag" style="background:var(--yellow);color:var(--black)">Community · Nonprofit</span>
+      <h3 class="proj-title">Compass Parents Petaluma</h3>
+      <p class="proj-body">Founded a nonprofit peer support network for 50+ families of trans, nonbinary, and gender-expansive youth in Sonoma and Marin counties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section id="presentations">
+  <p class="section-label reveal" style="color:var(--purple)">Presentations &amp; Publications</p>
+  <div class="pres-filters reveal">
+    <button class="pres-filter-btn active" data-filter="all">All</button>
+    <button class="pres-filter-btn" data-filter="publication">Publications</button>
+    <button class="pres-filter-btn" data-filter="conference">Conferences</button>
+    <button class="pres-filter-btn" data-filter="talk">Talks &amp; Panels</button>
+  </div>
+  <div class="pres-grid">
+    <div class="pres-card" data-type="conference">
+      <span class="pres-year-badge">2024</span>
+      <h3 class="pres-title">Building Inclusion and Equity into Digital Education Projects</h3>
+      <p class="pres-venue">Idealab, Academic Technology Expo · University of San Francisco</p>
+    </div>
+    <div class="pres-card" data-type="publication">
+      <span class="pres-year-badge">2023</span>
+      <h3 class="pres-title">Digital Innovations Within Higher Ed in the Wake of the Pandemic</h3>
+      <p class="pres-venue">The Evolllution, February 2023</p>
+      <a href="https://evolllution.com/revenue-streams/market_opportunities/digital-innovations-within-higher-ed-in-the-wake-of-the-pandemic" target="_blank" rel="noopener" class="pres-a">Read</a>
+    </div>
+    <div class="pres-card" data-type="conference">
+      <span class="pres-year-badge">2023</span>
+      <h3 class="pres-title">Embedding Equity in Digital Education: A Comprehensive PM Framework</h3>
+      <p class="pres-venue">DET/CHE Annual Conference · Anaheim, CA</p>
+    </div>
+    <div class="pres-card" data-type="talk">
+      <span class="pres-year-badge">2023</span>
+      <h3 class="pres-title">How the Pandemic Has Shaped Leading Universities' Digital Learning</h3>
+      <p class="pres-venue">Silver Lining for Learning · Guest of Chris Dede</p>
+      <a href="https://silverliningforlearning.org/episode-136-how-the-pandemic-has-shaped-leading-universities-integration-of-digital-technologies/" target="_blank" rel="noopener" class="pres-a">Watch</a>
+    </div>
+    <div class="pres-card" data-type="conference">
+      <span class="pres-year-badge">2022</span>
+      <h3 class="pres-title">Opportunities for Educational Transformation from COVID-19 Disruption</h3>
+      <p class="pres-venue">OLC Accelerate 2022 · Orlando, FL</p>
+    </div>
+    <div class="pres-card" data-type="conference">
+      <span class="pres-year-badge">2022</span>
+      <h3 class="pres-title">Educational Progress in a Post-COVID World</h3>
+      <p class="pres-venue">EDUCAUSE Annual Conference · Virtual</p>
+    </div>
+    <div class="pres-card" data-type="talk">
+      <span class="pres-year-badge">2019</span>
+      <h3 class="pres-title">Beyond the LMS: Exploring the Future of Educational Technology</h3>
+      <p class="pres-venue">Innovative Technologies for Learning Meetup · Stanford GSB</p>
+    </div>
+    <div class="pres-card" data-type="talk">
+      <span class="pres-year-badge">2016</span>
+      <h3 class="pres-title">Problem Solving with Empathy: Building a Collaborative Innovation Network</h3>
+      <p class="pres-venue">Harvard University IT Summit</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="border:none">
+  <div class="edu-block reveal">
+    <p class="section-label" style="color:rgba(255,255,255,0.5)">Graduate Degree</p>
+    <p class="edu-school-name">Simmons University · Boston, MA</p>
+    <h3 class="edu-degree">MS in Library &amp; Information Science</h3>
+    <p class="edu-note">Beta Phi Mu inductee — International Honor Society for Library and Information Science, recognized for scholastic achievement.</p>
+  </div>
+  <div class="edu-block reveal">
+    <p class="section-label" style="color:rgba(0,0,0,0.35)">Undergraduate</p>
+    <p class="edu-school-name">University of Connecticut · Storrs, CT</p>
+    <h3 class="edu-degree">BA — Art &amp; Society (Individualized)</h3>
+    <p class="edu-note">Association of Computing in the Humanities Young Scholar Award. Confucius Institute Scholarship for field study in China.</p>
+  </div>
+  <div class="edu-block reveal">
+    <p class="section-label" style="color:rgba(255,255,255,0.5)">Graduate Certificate</p>
+    <p class="edu-school-name">Harvard University Extension</p>
+    <h3 class="edu-degree">Learning Design &amp; Technology</h3>
+    <p class="edu-note">Focused on instructional design and technology integration across residential, online, and blended programs.</p>
+  </div>
+</section>
+
+<div class="training-band reveal">
+  <span class="training-label">Professional Training</span>
+  <span class="training-pill">Stanford Managers Academy (2024–25)</span>
+  <span class="training-pill">Organizational Leadership — HBS Online (2022)</span>
+  <span class="training-pill">Stanford Technical Leadership Program (2021)</span>
+  <span class="training-pill">Project Management Level I — Harvard</span>
+  <span class="training-pill">Trusted Advisor Level I — Harvard</span>
+</div>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <p class="section-label reveal" style="color:var(--teal)">Leadership &amp; Community</p>
+  <div class="comm-grid">
+    <div class="comm-card reveal">
+      <div class="comm-num">01</div>
+      <div>
+        <p class="comm-period">2025 – Present</p>
+        <p class="comm-title">Founder — Compass Parents Petaluma</p>
+        <p class="comm-body">Established a nonprofit peer support network for 50+ families of trans, nonbinary, and gender-expansive youth in Sonoma and Marin counties.</p>
+      </div>
+    </div>
+    <div class="comm-card reveal">
+      <div class="comm-num">02</div>
+      <div>
+        <p class="comm-period">2021 – Present</p>
+        <p class="comm-title">Board Member — Petaluma Museum</p>
+        <p class="comm-body">Served as Board Chair, Vice-Chair, and Education Committee Chair. Guided DEI initiatives, strategic planning, and community history programming.</p>
+      </div>
+    </div>
+    <div class="comm-card reveal">
+      <div class="comm-num">03</div>
+      <div>
+        <p class="comm-period">2019 – 2026</p>
+        <p class="comm-title">Leadership Team — Academic Technology Community of Practice</p>
+        <p class="comm-body">Led a professional learning community of 500+ practitioners at Stanford University, fostering collaboration across academic technology roles.</p>
+      </div>
+    </div>
+    <div class="comm-card reveal">
+      <div class="comm-num">04</div>
+      <div>
+        <p class="comm-period">2018 – Present</p>
+        <p class="comm-title">Adjunct Faculty — Emmanuel College</p>
+        <p class="comm-body">Design and teach graduate courses on educational innovation centered on equity, project-based learning, and thoughtful technology integration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <h2 class="contact-big">Let's build<br>something<br><em>meaningful.</em></h2>
+    <p class="contact-sub">Open to strategic advising, speaking engagements, and collaborative projects at the intersection of technology, education, and human-centered design.</p>
+  </div>
+  <div class="contact-links reveal">
+    <a href="mailto:cynthia.berhtram@gmail.com" class="contact-link-row"><span>cynthia.berhtram@gmail.com</span><span class="contact-arrow">→</span></a>
+    <a href="tel:6176370737" class="contact-link-row"><span>617.637.0737</span><span class="contact-arrow">→</span></a>
+    <a href="https://www.linkedin.com/in/cindyedu/" target="_blank" rel="noopener" class="contact-link-row"><span>LinkedIn — /in/cindyedu</span><span class="contact-arrow">→</span></a>
+    <a href="https://pandemiced.stanford.edu/" target="_blank" rel="noopener" class="contact-link-row"><span>Stanford Pandemic Teaching Report</span><span class="contact-arrow">→</span></a>
+    <a href="https://evolllution.com/revenue-streams/market_opportunities/digital-innovations-within-higher-ed-in-the-wake-of-the-pandemic" target="_blank" rel="noopener" class="contact-link-row"><span>The Evolllution — Article</span><span class="contact-arrow">→</span></a>
+    <a href="https://silverliningforlearning.org/episode-136-how-the-pandemic-has-shaped-leading-universities-integration-of-digital-technologies/" target="_blank" rel="noopener" class="contact-link-row"><span>Silver Lining for Learning Podcast</span><span class="contact-arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Cindy Berhtram</span>
+  <span class="footer-copy">© 2026 · Human-Centered Innovation</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .proj-card, .comm-card, .exp-row, .skill-row, .hero-deco-cell').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+document.querySelectorAll('#projects, footer, nav .nav-mark, .tagline-strip').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('on-dark'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('on-dark'));
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// Presentations filter
+const filterBtns = document.querySelectorAll('.pres-filter-btn');
+const presCards = document.querySelectorAll('.pres-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    presCards.forEach(card => {
+      const show = f === 'all' || card.dataset.type === f;
+      card.setAttribute('data-hidden', !show);
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+// Hero deco cell: animate numbers counting up when in view
+const statNums = [
+  { el: document.querySelectorAll('.hstat-n')[0], target: 15, suffix: '+', dur: 1200 },
+  { el: document.querySelectorAll('.hstat-n')[1], target: 3, suffix: '', dur: 600 },
+  { el: document.querySelectorAll('.hstat-n')[2], target: 8, suffix: '+', dur: 900 },
+  { el: document.querySelectorAll('.hstat-n')[3], target: 1, suffix: '', dur: 400 },
+];
+let counted = false;
+const countObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !counted) {
+    counted = true;
+    statNums.forEach(({ el, target, suffix, dur }) => {
+      let start = 0;
+      const step = dur / target;
+      const interval = setInterval(() => {
+        start++;
+        el.textContent = start + suffix;
+        if (start >= target) clearInterval(interval);
+      }, step);
+    });
+  }
+}, { threshold: 0.5 });
+const decoEl = document.querySelector('.hero-deco');
+if (decoEl) countObserver.observe(decoEl);
+
+// Skill rows: animate tag reveal on scroll into view
+document.querySelectorAll('.skill-row').forEach((row, i) => {
+  row.style.opacity = '0';
+  row.style.transform = 'translateX(-12px)';
+  row.style.transition = `opacity 0.35s ease ${i * 0.06}s, transform 0.35s ease ${i * 0.06}s`;
+  const ro = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      row.style.opacity = '1';
+      row.style.transform = 'translateX(0)';
+      ro.disconnect();
+    }
+  }, { threshold: 0.2 });
+  ro.observe(row);
+});
+</script>
+</body>
+</html>
